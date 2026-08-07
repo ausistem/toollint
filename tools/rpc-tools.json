@@ -1,0 +1,38 @@
+[
+  {
+    "name": "list_endpoints",
+    "description": "List RPC endpoints registered for a chain id.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "chain_id": { "type": "integer", "minimum": 1 },
+        "limit": { "type": "integer", "default": 25 }
+      },
+      "required": ["chain_id"]
+    }
+  },
+  {
+    "name": "call_endpoint",
+    "description": "Send a JSON-RPC call to a specific endpoint.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "method": { "type": "string" },
+        "params": { "type": "array", "items": { "type": "string" } }
+      },
+      "required": ["endpoint_id", "method"]
+    }
+  },
+  {
+    "name": "health_probe",
+    "description": "Probe endpoint latency and return the median round trip in milliseconds.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "endpoint_id": { "type": "string" },
+        "samples": { "type": "integer", "default": 5 }
+      },
+      "required": ["endpoint_id"]
+    }
+  }
+]
